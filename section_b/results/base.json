@@ -1,0 +1,2510 @@
+{
+ "name": "Qwen3-1.7B base (zero-shot)",
+ "pred_file": "results/preds_base.jsonl",
+ "n": 200,
+ "valid_json": 1.0,
+ "schema_valid": 0.015,
+ "field_f1_macro": 0.7646,
+ "field_f1_micro": 0.8385,
+ "exact_match": 0.1,
+ "per_field": {
+  "doc_type": {
+   "f1": 0.977,
+   "accuracy": 0.955,
+   "tp": 191,
+   "fp": 9,
+   "fn": 0
+  },
+  "payment_mode": {
+   "f1": 0.0468,
+   "accuracy": 0.185,
+   "tp": 4,
+   "fp": 0,
+   "fn": 163
+  },
+  "vendor_name": {
+   "f1": 0.8384,
+   "accuracy": 0.83,
+   "tp": 166,
+   "fp": 34,
+   "fn": 30
+  },
+  "gstin": {
+   "f1": 0.826,
+   "accuracy": 0.795,
+   "tp": 159,
+   "fp": 41,
+   "fn": 26
+  },
+  "invoice_date": {
+   "f1": 0.9565,
+   "accuracy": 0.935,
+   "tp": 187,
+   "fp": 13,
+   "fn": 4
+  },
+  "total_inr": {
+   "f1": 0.9427,
+   "accuracy": 0.91,
+   "tp": 181,
+   "fp": 18,
+   "fn": 4
+  }
+ },
+ "errors": [
+  {
+   "id": "test-00001",
+   "wrong_fields": [
+    "payment_mode",
+    "invoice_date"
+   ],
+   "gold": {
+    "payment_mode": "credit",
+    "invoice_date": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "invoice_date": "2024-11-11"
+   }
+  },
+  {
+   "id": "test-00003",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "neft",
+    "vendor_name": "Kesari Textiles",
+    "gstin": "06EDDHS5291M3ZB",
+    "total_inr": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Krishna Industries",
+    "gstin": "33BSRTJ8976J2ZL",
+    "total_inr": 873374.6
+   }
+  },
+  {
+   "id": "test-00004",
+   "wrong_fields": [
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "vendor_name": "Ganga Konkan Enterprises Pvt. Ltd.",
+    "gstin": "29MJHCE6391K3Z3"
+   },
+   "pred": {
+    "vendor_name": "Trimurti Packaging",
+    "gstin": "08KABFP3171S2ZE"
+   }
+  },
+  {
+   "id": "test-00006",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00007",
+   "wrong_fields": [
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "vendor_name": "Tirupati Textiles Ltd.",
+    "gstin": null
+   },
+   "pred": {
+    "vendor_name": "Sri Sanjivani Traders LLP",
+    "gstin": "33FGRPY8106W1ZW"
+   }
+  },
+  {
+   "id": "test-00008",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00009",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00010",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "upi"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00011",
+   "wrong_fields": [
+    "invoice_date"
+   ],
+   "gold": {
+    "invoice_date": null
+   },
+   "pred": {
+    "invoice_date": "2024-12-01"
+   }
+  },
+  {
+   "id": "test-00012",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00013",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "neft"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00014",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00016",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "credit"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00017",
+   "wrong_fields": [
+    "gstin"
+   ],
+   "gold": {
+    "gstin": null
+   },
+   "pred": {
+    "gstin": "24XWYPM7573X2Z5"
+   }
+  },
+  {
+   "id": "test-00018",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "upi"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00019",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00020",
+   "wrong_fields": [
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "vendor_name": "Ganga Vijay Industries",
+    "gstin": "19JJETT5230V3ZQ"
+   },
+   "pred": {
+    "vendor_name": "Gayatri Foods (India) Pvt Ltd",
+    "gstin": "08EKSPW1143V1ZT"
+   }
+  },
+  {
+   "id": "test-00021",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "neft"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00022",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00023",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "neft"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00024",
+   "wrong_fields": [
+    "doc_type"
+   ],
+   "gold": {
+    "doc_type": null
+   },
+   "pred": {
+    "doc_type": "tax_invoice"
+   }
+  },
+  {
+   "id": "test-00025",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "neft"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00026",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00027",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "neft"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00028",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00029",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "credit",
+    "vendor_name": "Apex Riddhi Castings Private Limited",
+    "gstin": "33CECFU1305L1Z6"
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Vijay Foods Pvt. Ltd.",
+    "gstin": "06LNLCZ1397D3ZY"
+   }
+  },
+  {
+   "id": "test-00030",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "cash",
+    "vendor_name": "Ganga Malabar Enterprises",
+    "gstin": "23QHTFC4216U2ZX"
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Ganga Gayatri Agencies",
+    "gstin": "23TQSPD1228Y2ZK"
+   }
+  },
+  {
+   "id": "test-00031",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00032",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00033",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "upi"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00035",
+   "wrong_fields": [
+    "doc_type",
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "doc_type": null,
+    "vendor_name": null,
+    "gstin": "33HAMFL5277S2Z6"
+   },
+   "pred": {
+    "doc_type": "tax_invoice",
+    "vendor_name": "Deccan Castings Private Limited",
+    "gstin": "09FUBCL1179P3ZN"
+   }
+  },
+  {
+   "id": "test-00036",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "neft"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00037",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "neft"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00039",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "neft"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00040",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00041",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00042",
+   "wrong_fields": [
+    "payment_mode",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "neft",
+    "total_inr": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "total_inr": 14590.26
+   }
+  },
+  {
+   "id": "test-00043",
+   "wrong_fields": [
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "vendor_name": "Apex Riddhi Textiles Private Limited",
+    "gstin": "08WHEFB3403T1Z7"
+   },
+   "pred": {
+    "vendor_name": "Narmada Enterprises Ltd.",
+    "gstin": "24VLGTH3846L1Z5"
+   }
+  },
+  {
+   "id": "test-00044",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "cheque",
+    "vendor_name": "Riddhi Foods LLP",
+    "gstin": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Ganga Durga Electricals Pvt. Ltd.",
+    "gstin": "NOTAVAILABLE"
+   }
+  },
+  {
+   "id": "test-00045",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "cheque",
+    "vendor_name": "Shiv Shubham Hardware (India) Pvt Ltd",
+    "gstin": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Param Omkar Industries Ltd.",
+    "gstin": "24AJBCV2637E3Z2"
+   }
+  },
+  {
+   "id": "test-00046",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00047",
+   "wrong_fields": [
+    "payment_mode",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "cash",
+    "total_inr": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "total_inr": 145005.79
+   }
+  },
+  {
+   "id": "test-00048",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00049",
+   "wrong_fields": [
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "vendor_name": "Trimurti Steels Ltd.",
+    "gstin": "32RQBPC3625L3ZP"
+   },
+   "pred": {
+    "vendor_name": "Sahyadri Castings",
+    "gstin": "32HEFCU5271S1ZB"
+   }
+  },
+  {
+   "id": "test-00050",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00051",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin",
+    "invoice_date"
+   ],
+   "gold": {
+    "payment_mode": "credit",
+    "vendor_name": "Konkan Traders",
+    "gstin": "07FEXFJ6541R2ZV",
+    "invoice_date": "2026-02-06"
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Sri Kesari Textiles (India) Pvt Ltd",
+    "gstin": "07XHKFZ8343N3Z7",
+    "invoice_date": "2026-01-24"
+   }
+  },
+  {
+   "id": "test-00052",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00053",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "neft"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00055",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "upi"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00056",
+   "wrong_fields": [
+    "payment_mode",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "rtgs",
+    "gstin": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "gstin": "33FCRPN2893G2Z1"
+   }
+  },
+  {
+   "id": "test-00057",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name"
+   ],
+   "gold": {
+    "payment_mode": "cash",
+    "vendor_name": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Vindhya Foods Private Limited"
+   }
+  },
+  {
+   "id": "test-00058",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "neft",
+    "vendor_name": null,
+    "total_inr": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Krushna78",
+    "total_inr": 768322.36
+   }
+  },
+  {
+   "id": "test-00059",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00060",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "credit"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00061",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "upi",
+    "vendor_name": "Jai Swastik Enterprises",
+    "gstin": "24BAUTM7414F2Z9"
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Sri Riddhi Textiles & Co.",
+    "gstin": "29FPDCU6813S1ZH"
+   }
+  },
+  {
+   "id": "test-00062",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin",
+    "invoice_date"
+   ],
+   "gold": {
+    "payment_mode": "cash",
+    "vendor_name": "Annapurna Agencies LLP",
+    "gstin": "08YKFFA7096S1ZB",
+    "invoice_date": "2025-06-19"
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Sri Konkan Agencies Ltd.",
+    "gstin": "32BFPCY6435U2ZW",
+    "invoice_date": "2025-03-21"
+   }
+  },
+  {
+   "id": "test-00063",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00064",
+   "wrong_fields": [
+    "doc_type",
+    "payment_mode",
+    "gstin"
+   ],
+   "gold": {
+    "doc_type": null,
+    "payment_mode": "upi",
+    "gstin": null
+   },
+   "pred": {
+    "doc_type": "tax_invoice",
+    "payment_mode": null,
+    "gstin": "19GYEPH7164X3Z2"
+   }
+  },
+  {
+   "id": "test-00065",
+   "wrong_fields": [
+    "gstin"
+   ],
+   "gold": {
+    "gstin": null
+   },
+   "pred": {
+    "gstin": "36FVFTX1326P2ZL"
+   }
+  },
+  {
+   "id": "test-00066",
+   "wrong_fields": [
+    "payment_mode",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "rtgs",
+    "gstin": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "gstin": "27UQHTP4786W3ZK"
+   }
+  },
+  {
+   "id": "test-00067",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00069",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "credit"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00071",
+   "wrong_fields": [
+    "payment_mode",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "rtgs",
+    "gstin": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "gstin": "09GYLPW1631H2ZV"
+   }
+  },
+  {
+   "id": "test-00072",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "credit"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00073",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name"
+   ],
+   "gold": {
+    "payment_mode": "rtgs",
+    "vendor_name": "Maa Sahyadri Distributors Pvt. Ltd."
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Shiv Ashoka Engineering Works Pvt. Ltd."
+   }
+  },
+  {
+   "id": "test-00074",
+   "wrong_fields": [
+    "payment_mode",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "cheque",
+    "total_inr": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "total_inr": 3604.14
+   }
+  },
+  {
+   "id": "test-00075",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "credit"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00076",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "cheque",
+    "vendor_name": "Sri Krishna Foods & Co.",
+    "gstin": "06PDBTH6167R1ZF"
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Narmada Electricals LLP",
+    "gstin": "09FUWHZ5866V3ZS"
+   }
+  },
+  {
+   "id": "test-00077",
+   "wrong_fields": [
+    "vendor_name",
+    "total_inr"
+   ],
+   "gold": {
+    "vendor_name": "Shiv Mangalam Hardware & Co.",
+    "total_inr": null
+   },
+   "pred": {
+    "vendor_name": "Maa Deccan Auto Parts",
+    "total_inr": 149257.44
+   }
+  },
+  {
+   "id": "test-00079",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "upi"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00080",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "upi"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00081",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "neft"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00082",
+   "wrong_fields": [
+    "payment_mode",
+    "invoice_date"
+   ],
+   "gold": {
+    "payment_mode": "rtgs",
+    "invoice_date": "2025-07-30"
+   },
+   "pred": {
+    "payment_mode": null,
+    "invoice_date": "2025-07-05"
+   }
+  },
+  {
+   "id": "test-00083",
+   "wrong_fields": [
+    "payment_mode",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "rtgs",
+    "total_inr": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "total_inr": 52952.62
+   }
+  },
+  {
+   "id": "test-00084",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00085",
+   "wrong_fields": [
+    "payment_mode",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "cash",
+    "gstin": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "gstin": "23XMPFF8399R1ZV"
+   }
+  },
+  {
+   "id": "test-00086",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00087",
+   "wrong_fields": [
+    "payment_mode",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "rtgs",
+    "total_inr": 59220.11
+   },
+   "pred": {
+    "payment_mode": null,
+    "total_inr": 50186.53
+   }
+  },
+  {
+   "id": "test-00088",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "neft"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00089",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00092",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00093",
+   "wrong_fields": [
+    "payment_mode",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "credit",
+    "gstin": "32XJJTX4651D2ZA"
+   },
+   "pred": {
+    "payment_mode": null,
+    "gstin": "G5TN:32XJJTX4651D2ZA"
+   }
+  },
+  {
+   "id": "test-00095",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "neft"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00097",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00098",
+   "wrong_fields": [
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "vendor_name": "Param Sanjivani Enterprises",
+    "gstin": null
+   },
+   "pred": {
+    "vendor_name": "Param Riddhi Engineering Works LLP",
+    "gstin": "36TQDTV5144S2Z7"
+   }
+  },
+  {
+   "id": "test-00099",
+   "wrong_fields": [
+    "payment_mode",
+    "invoice_date"
+   ],
+   "gold": {
+    "payment_mode": "cash",
+    "invoice_date": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "invoice_date": "2026-11-06"
+   }
+  },
+  {
+   "id": "test-00100",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00101",
+   "wrong_fields": [
+    "payment_mode",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "neft",
+    "total_inr": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "total_inr": 83753.82
+   }
+  },
+  {
+   "id": "test-00102",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00104",
+   "wrong_fields": [
+    "gstin"
+   ],
+   "gold": {
+    "gstin": null
+   },
+   "pred": {
+    "gstin": "06BNNHR1087A2ZG"
+   }
+  },
+  {
+   "id": "test-00105",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00106",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00107",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "credit"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00108",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00109",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00110",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "upi",
+    "vendor_name": "Kaveri Packaging Ltd.",
+    "gstin": "29DQCTB2175N2ZC",
+    "total_inr": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Sri Deccan Packaging Private Limited",
+    "gstin": "19ULKFR8941X3ZG",
+    "total_inr": 484297.02
+   }
+  },
+  {
+   "id": "test-00111",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00112",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "upi"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00113",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin",
+    "invoice_date"
+   ],
+   "gold": {
+    "payment_mode": "rtgs",
+    "vendor_name": "Padmavati Hardware (India) Pvt Ltd",
+    "gstin": null,
+    "invoice_date": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Narmada Steels",
+    "gstin": "33RMTCZ4527T2ZZ",
+    "invoice_date": "2026-10-24"
+   }
+  },
+  {
+   "id": "test-00114",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "credit"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00115",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00116",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00117",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00119",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00120",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "upi"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00121",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00122",
+   "wrong_fields": [
+    "payment_mode",
+    "invoice_date"
+   ],
+   "gold": {
+    "payment_mode": "cheque",
+    "invoice_date": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "invoice_date": "2025-08-10"
+   }
+  },
+  {
+   "id": "test-00123",
+   "wrong_fields": [
+    "payment_mode",
+    "invoice_date"
+   ],
+   "gold": {
+    "payment_mode": "neft",
+    "invoice_date": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "invoice_date": "2025-01-05"
+   }
+  },
+  {
+   "id": "test-00124",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "credit"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00125",
+   "wrong_fields": [
+    "doc_type",
+    "payment_mode"
+   ],
+   "gold": {
+    "doc_type": null,
+    "payment_mode": "upi"
+   },
+   "pred": {
+    "doc_type": "tax_invoice",
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00126",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "upi"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00127",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "upi"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00128",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00129",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00130",
+   "wrong_fields": [
+    "payment_mode",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "rtgs",
+    "total_inr": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "total_inr": 247090.02
+   }
+  },
+  {
+   "id": "test-00131",
+   "wrong_fields": [
+    "gstin"
+   ],
+   "gold": {
+    "gstin": "24AKFFL3915C3Z5"
+   },
+   "pred": {
+    "gstin": "G5TNO:24AKFFL3915C3Z5"
+   }
+  },
+  {
+   "id": "test-00132",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "upi"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00133",
+   "wrong_fields": [
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "vendor_name": "Shree Ambika Traders Pvt. Ltd.",
+    "gstin": "19AQNHY8857K1ZX"
+   },
+   "pred": {
+    "vendor_name": "Navkar Sanjivani Electricals (India) Pvt Ltd",
+    "gstin": "06DRSHA6609R2ZH"
+   }
+  },
+  {
+   "id": "test-00134",
+   "wrong_fields": [
+    "doc_type",
+    "payment_mode"
+   ],
+   "gold": {
+    "doc_type": null,
+    "payment_mode": "credit"
+   },
+   "pred": {
+    "doc_type": "tax_invoice",
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00135",
+   "wrong_fields": [
+    "payment_mode",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "rtgs",
+    "gstin": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "gstin": "09FHHHA4868E3ZM"
+   }
+  },
+  {
+   "id": "test-00136",
+   "wrong_fields": [
+    "payment_mode",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "cheque",
+    "total_inr": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "total_inr": 8697.46
+   }
+  },
+  {
+   "id": "test-00137",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00138",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00139",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "credit"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00140",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00141",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00143",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00144",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "rtgs",
+    "vendor_name": "Vijay Polymers Pvt. Ltd.",
+    "gstin": "33QEHHB5597W3ZK"
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Sri Malabar Industries & Co.",
+    "gstin": "09HKSFY9047U2ZP"
+   }
+  },
+  {
+   "id": "test-00145",
+   "wrong_fields": [
+    "payment_mode",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "cheque",
+    "total_inr": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "total_inr": 24067.23
+   }
+  },
+  {
+   "id": "test-00146",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00148",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00149",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "neft",
+    "vendor_name": "Vindhya Foods",
+    "gstin": "08DHYCX9386L2ZB"
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Balaji Traders LLP",
+    "gstin": "23YBJPF5106B2ZR"
+   }
+  },
+  {
+   "id": "test-00150",
+   "wrong_fields": [
+    "payment_mode",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "rtgs",
+    "total_inr": 394501.0
+   },
+   "pred": {
+    "payment_mode": null,
+    "total_inr": 334322.78
+   }
+  },
+  {
+   "id": "test-00151",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00152",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00153",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "credit"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00154",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "credit",
+    "vendor_name": "Param Swastik Agencies Private Limited",
+    "gstin": "07LQQFL5991G2ZG"
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Annapurna Traders",
+    "gstin": "32FMUFY8694E2ZI"
+   }
+  },
+  {
+   "id": "test-00155",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "credit"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00156",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "neft"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00157",
+   "wrong_fields": [
+    "invoice_date"
+   ],
+   "gold": {
+    "invoice_date": null
+   },
+   "pred": {
+    "invoice_date": "2025-01-29"
+   }
+  },
+  {
+   "id": "test-00158",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00159",
+   "wrong_fields": [
+    "payment_mode",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "cash",
+    "total_inr": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "total_inr": 14338.85
+   }
+  },
+  {
+   "id": "test-00160",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "credit",
+    "vendor_name": "Shiv Narmada Enterprises",
+    "gstin": "24CCETV8200K2Z6"
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Krishna Polymers",
+    "gstin": "06JLGHR3583K3ZS"
+   }
+  },
+  {
+   "id": "test-00161",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00162",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00163",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00164",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00165",
+   "wrong_fields": [
+    "doc_type",
+    "payment_mode"
+   ],
+   "gold": {
+    "doc_type": null,
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "doc_type": "tax_invoice",
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00166",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00168",
+   "wrong_fields": [
+    "payment_mode",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "cheque",
+    "total_inr": 37719.0
+   },
+   "pred": {
+    "payment_mode": null,
+    "total_inr": 31964.88
+   }
+  },
+  {
+   "id": "test-00170",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "upi"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00171",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "cheque",
+    "vendor_name": "Sai Surya Traders (India) Pvt Ltd",
+    "gstin": "27JHXHM8721J3ZP"
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Trimurti Agencies Pvt. Ltd.",
+    "gstin": "32YTDTP6583S2ZX"
+   }
+  },
+  {
+   "id": "test-00172",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00173",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "rtgs",
+    "vendor_name": "Sri Vaishnavi Packaging Private Limited",
+    "gstin": "09LCLFH7294V2ZJ"
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Unnati Packaging & Co.",
+    "gstin": "29DZAPK5531Z1ZA"
+   }
+  },
+  {
+   "id": "test-00174",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "neft",
+    "vendor_name": "Prime Chandra Textiles & Co.",
+    "gstin": "09GTLFR7824M2Z5"
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Ganga Gayatri Industries",
+    "gstin": "07XQNCJ2196R1Z2"
+   }
+  },
+  {
+   "id": "test-00175",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00176",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00177",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "upi",
+    "vendor_name": "Shree Siddhi Packaging",
+    "gstin": "08RGRFA5341T2ZS"
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Tirupati Castings Private Limited",
+    "gstin": "32TSVPL1853W1Z4"
+   }
+  },
+  {
+   "id": "test-00178",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "credit"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00179",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "upi"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00180",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00181",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00182",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00183",
+   "wrong_fields": [
+    "payment_mode",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "rtgs",
+    "gstin": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "gstin": "24VDRCU8350T2ZF"
+   }
+  },
+  {
+   "id": "test-00184",
+   "wrong_fields": [
+    "payment_mode",
+    "invoice_date"
+   ],
+   "gold": {
+    "payment_mode": "credit",
+    "invoice_date": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "invoice_date": "2025-06-02"
+   }
+  },
+  {
+   "id": "test-00185",
+   "wrong_fields": [
+    "payment_mode",
+    "vendor_name",
+    "invoice_date"
+   ],
+   "gold": {
+    "payment_mode": "neft",
+    "vendor_name": "Ashoka Packaging",
+    "invoice_date": "2025-12-06"
+   },
+   "pred": {
+    "payment_mode": null,
+    "vendor_name": "Padmavati Chemicals Private Limited",
+    "invoice_date": "2025-10-26"
+   }
+  },
+  {
+   "id": "test-00186",
+   "wrong_fields": [
+    "doc_type",
+    "payment_mode",
+    "vendor_name",
+    "gstin",
+    "invoice_date"
+   ],
+   "gold": {
+    "doc_type": null,
+    "payment_mode": "rtgs",
+    "vendor_name": "Jai Ganesh Enterprises",
+    "gstin": "32LVAPS6981U1Z9",
+    "invoice_date": null
+   },
+   "pred": {
+    "doc_type": "tax_invoice",
+    "payment_mode": null,
+    "vendor_name": "Om Annapurna Foods",
+    "gstin": "36FGXCV3280S2ZK",
+    "invoice_date": "2026-01-27"
+   }
+  },
+  {
+   "id": "test-00187",
+   "wrong_fields": [
+    "doc_type",
+    "payment_mode"
+   ],
+   "gold": {
+    "doc_type": null,
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "doc_type": "tax_invoice",
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00188",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "credit"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00189",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cheque"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00190",
+   "wrong_fields": [
+    "payment_mode",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "rtgs",
+    "total_inr": 2252.24
+   },
+   "pred": {
+    "payment_mode": null,
+    "total_inr": 1908.68
+   }
+  },
+  {
+   "id": "test-00191",
+   "wrong_fields": [
+    "doc_type",
+    "payment_mode"
+   ],
+   "gold": {
+    "doc_type": null,
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "doc_type": "tax_invoice",
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00192",
+   "wrong_fields": [
+    "payment_mode",
+    "gstin"
+   ],
+   "gold": {
+    "payment_mode": "rtgs",
+    "gstin": "32HNRTN3715T2ZS"
+   },
+   "pred": {
+    "payment_mode": null,
+    "gstin": "27BASCX8743W1ZL"
+   }
+  },
+  {
+   "id": "test-00193",
+   "wrong_fields": [
+    "payment_mode",
+    "total_inr"
+   ],
+   "gold": {
+    "payment_mode": "credit",
+    "total_inr": null
+   },
+   "pred": {
+    "payment_mode": null,
+    "total_inr": 56659.65
+   }
+  },
+  {
+   "id": "test-00195",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "credit"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00196",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "neft"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00197",
+   "wrong_fields": [
+    "vendor_name"
+   ],
+   "gold": {
+    "vendor_name": null
+   },
+   "pred": {
+    "vendor_name": "08 AKZHV1276P 3Z8"
+   }
+  },
+  {
+   "id": "test-00198",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "rtgs"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00199",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "credit"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  },
+  {
+   "id": "test-00200",
+   "wrong_fields": [
+    "payment_mode"
+   ],
+   "gold": {
+    "payment_mode": "cash"
+   },
+   "pred": {
+    "payment_mode": null
+   }
+  }
+ ]
+}

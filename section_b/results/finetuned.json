@@ -1,0 +1,55 @@
+{
+ "name": "Qwen3-1.7B + LoRA (ours)",
+ "pred_file": "results/preds_finetuned.jsonl",
+ "n": 200,
+ "valid_json": 1.0,
+ "schema_valid": 1.0,
+ "field_f1_macro": 1.0,
+ "field_f1_micro": 1.0,
+ "exact_match": 1.0,
+ "per_field": {
+  "doc_type": {
+   "f1": 1.0,
+   "accuracy": 1.0,
+   "tp": 191,
+   "fp": 0,
+   "fn": 0
+  },
+  "payment_mode": {
+   "f1": 1.0,
+   "accuracy": 1.0,
+   "tp": 167,
+   "fp": 0,
+   "fn": 0
+  },
+  "vendor_name": {
+   "f1": 1.0,
+   "accuracy": 1.0,
+   "tp": 196,
+   "fp": 0,
+   "fn": 0
+  },
+  "gstin": {
+   "f1": 1.0,
+   "accuracy": 1.0,
+   "tp": 185,
+   "fp": 0,
+   "fn": 0
+  },
+  "invoice_date": {
+   "f1": 1.0,
+   "accuracy": 1.0,
+   "tp": 191,
+   "fp": 0,
+   "fn": 0
+  },
+  "total_inr": {
+   "f1": 1.0,
+   "accuracy": 1.0,
+   "tp": 185,
+   "fp": 0,
+   "fn": 0
+  }
+ },
+ "errors": []
+}
