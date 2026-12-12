@@ -11,9 +11,12 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import random
 import time
 from pathlib import Path
+
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 import torch
 from torch.utils.data import DataLoader, Dataset
@@ -51,15 +54,35 @@ class SFTData(Dataset):
 
 
 def collate(pad_id):
+    """LEFT padding, so every answer ends at the last position: then the loss only needs logits for the
+    last K positions (K = longest answer in the batch + 1). Qwen3's 152k-token vocabulary makes full
+    logits for 8 x 1,000 tokens about 4-5 GB on a T4; the answer-only logits are ~0.3 GB."""
     def f(batch):
         n = max(len(x) for x, _ in batch)
         ids = torch.full((len(batch), n), pad_id, dtype=torch.long)
         lab = torch.full((len(batch), n), -100, dtype=torch.long)
         att = torch.zeros((len(batch), n), dtype=torch.long)
         for i, (x, y) in enumerate(batch):
-            ids[i, :len(x)], lab[i, :len(y)], att[i, :len(x)] = torch.tensor(x), torch.tensor(y), 1
-        return {"input_ids": ids, "labels": lab, "attention_mask": att}
+            k = len(x)
+            ids[i, n - k:], lab[i, n - k:], att[i, n - k:] = torch.tensor(x), torch.tensor(y), 1
+        pos = (att.cumsum(-1) - 1).clamp(min=0)
+        return {"input_ids": ids, "labels": lab, "attention_mask": att, "position_ids": pos}
     return f
+
+
+def answer_loss(model, b):
+    """Mean cross-entropy over answer tokens, computing logits only for the tail of each sequence.
+    Returns (loss, number of answer tokens)."""
+    lab = b["labels"]
+    keep = int((lab != -100).sum(-1).max()) + 1
+    out = model(input_ids=b["input_ids"], attention_mask=b["attention_mask"], position_ids=b["position_ids"],
+                logits_to_keep=keep)
+    logits = out.logits[:, :-1].float()                 # position j predicts token j+1
+    target = lab[:, -keep + 1:]
+    n = int((target != -100).sum())
+    loss = torch.nn.functional.cross_entropy(logits.reshape(-1, logits.size(-1)), target.reshape(-1),
+                                             ignore_index=-100, reduction="sum") / max(n, 1)
+    return loss, n
 
 
 @torch.no_grad()
@@ -69,9 +92,8 @@ def evaluate_loss(model, loader, device, use_amp):
     for b in loader:
         b = {k: v.to(device) for k, v in b.items()}
         with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
-            out = model(**b)
-        k = int((b["labels"][:, 1:] != -100).sum())
-        tot += float(out.loss) * k
+            loss, k = answer_loss(model, b)
+        tot += float(loss) * k
         n += k
     model.train()
     return tot / max(n, 1)
@@ -129,7 +151,7 @@ def main():
     if a.qlora:
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=not a.no_grad_ckpt)
     elif not a.no_grad_ckpt:
-        model.gradient_checkpointing_enable()
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         model.enable_input_require_grads()
     cfg = LoraConfig(r=a.r, lora_alpha=a.alpha, lora_dropout=a.dropout, bias="none", task_type="CAUSAL_LM",
                      target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
@@ -144,7 +166,7 @@ def main():
     lens = [len(x) for x, _ in train_ds.items]
     print(f"train {len(train_ds)} rows, tokens/row mean {sum(lens) / len(lens):.0f} max {max(lens)}, truncated {train_ds.truncated}")
     train_dl = DataLoader(train_ds, batch_size=a.batch, shuffle=True, collate_fn=collate(tok.pad_token_id))
-    val_dl = DataLoader(val_ds, batch_size=a.batch * 2, shuffle=False, collate_fn=collate(tok.pad_token_id))
+    val_dl = DataLoader(val_ds, batch_size=a.batch, shuffle=False, collate_fn=collate(tok.pad_token_id))
 
     steps_per_epoch = math.ceil(len(train_dl) / a.accum)
     total = a.max_steps or int(steps_per_epoch * a.epochs)
@@ -165,7 +187,7 @@ def main():
         for b in train_dl:
             b = {k: v.to(device) for k, v in b.items()}
             with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
-                loss = model(**b).loss / a.accum
+                loss = answer_loss(model, b)[0] / a.accum
             scaler.scale(loss).backward()
             run_loss += float(loss.detach()) * a.accum
             run_n += 1
